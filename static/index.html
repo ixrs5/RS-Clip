@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RS-Clip — Make your moments count</title>
+<style>
+:root{color-scheme:dark;--bg:#090b10;--panel:#11151e;--panel2:#171d29;--line:#242c3a;--muted:#8792a5;--text:#f3f5fa;--accent:#a78bfa;--accent2:#7c5ce7;--green:#6ee7b7;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#201b38 0,transparent 34%),var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}.top{height:76px;border-bottom:1px solid #ffffff10;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1180px)/2));position:sticky;top:0;background:#090b10e8;backdrop-filter:blur(18px);z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.04em}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#c4b5fd,#6d4ee5);display:grid;place-items:center;color:#0c0b14;font-size:17px;font-weight:950;box-shadow:0 7px 28px #8b5cf644}.brand small{display:block;color:var(--muted);font-weight:500;letter-spacing:0;font-size:11px;margin-top:-3px}
+.social{border:1px solid var(--line);border-radius:999px;padding:9px 14px;display:flex;align-items:center;gap:9px;color:#e7e4f6;font-weight:650;transition:.2s}.social:hover{border-color:var(--accent);background:#a78bfa12;transform:translateY(-1px)}.ig{width:17px;height:17px}
+main{max-width:1180px;margin:0 auto;padding:54px 24px 80px}.hero{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.19em;font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.06;letter-spacing:-.045em;margin:10px 0 12px}.hero p{color:var(--muted);font-size:15px;margin:0;max-width:590px}.version{color:#8993a5;border:1px solid var(--line);padding:8px 12px;border-radius:99px;font-size:11px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,.8fr);gap:18px}.panel{background:linear-gradient(160deg,#141a25,#10141d);border:1px solid var(--line);border-radius:19px;padding:22px;box-shadow:0 18px 50px #0003}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.panel h2{font-size:15px;margin:0;letter-spacing:.01em}.step{color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.inputrow{display:flex;gap:10px}.url{flex:1;min-width:0;background:#090d14;border:1px solid #2b3444;color:var(--text);border-radius:11px;padding:14px 15px;font:inherit;outline:none;transition:.2s}.url:focus{border-color:var(--accent);box-shadow:0 0 0 3px #a78bfa20}.btn{border:0;border-radius:11px;padding:12px 17px;background:linear-gradient(135deg,#b8a2ff,#8568f2);color:#100d1b;font-weight:800;font-size:13px;cursor:pointer;transition:.18s;white-space:nowrap}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn:disabled{opacity:.42;cursor:not-allowed;transform:none}.btn.secondary{background:#202838;color:#e9edf7;border:1px solid #303b4d}.hint{color:var(--muted);font-size:11px;margin:10px 1px 0}
+.status{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;margin-top:18px}.dot{width:7px;height:7px;border-radius:50%;background:#64748b}.dot.live{background:var(--green);box-shadow:0 0 0 4px #6ee7b71a}.progress{height:4px;border-radius:10px;background:#252d3b;margin-top:11px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#8062eb,#bdaaff);transition:width .3s}
+.video-wrap{margin-top:20px;background:#080a0f;border:1px solid #202735;border-radius:13px;overflow:hidden;display:none}.video-wrap video{width:100%;max-height:400px;display:block;background:#000}.video-meta{padding:11px 14px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between}
+.side{display:flex;flex-direction:column;gap:18px}.guide{display:flex;gap:12px;margin:15px 0}.num{width:25px;height:25px;flex:0 0 25px;border-radius:8px;background:#a78bfa18;color:#c4b5fd;display:grid;place-items:center;font-weight:800;font-size:11px}.guide b{display:block;font-size:12px;margin:1px 0 3px}.guide span{display:block;color:var(--muted);font-size:11px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin:28px 0 13px}.toolbar h2{font-size:16px;margin:0}.toolbar p{color:var(--muted);font-size:11px;margin:3px 0 0}.toolbar-actions{display:flex;gap:8px}.suggestions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.moment{background:#121824;border:1px solid var(--line);border-radius:13px;padding:13px;cursor:pointer;transition:.18s;position:relative}.moment:hover{border-color:#7460bc;transform:translateY(-2px)}.moment.selected{border-color:var(--accent);background:#a78bfa12;box-shadow:inset 0 0 0 1px #a78bfa30}.moment input{accent-color:var(--accent);margin:0 6px 0 0}.moment .time{font-size:17px;font-weight:800;letter-spacing:-.03em;margin:8px 0 2px}.moment .desc{font-size:10px;color:var(--muted)}.tag{display:inline-block;font-size:9px;color:#c4b5fd;background:#a78bfa18;border-radius:99px;padding:3px 7px}
+.empty{border:1px dashed #30394a;border-radius:13px;padding:28px;text-align:center;color:var(--muted);font-size:12px;grid-column:1/-1}.renderbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:17px;padding-top:17px;border-top:1px solid var(--line)}.renderbar label{font-size:11px;color:var(--muted)}select{background:#0b1018;color:var(--text);border:1px solid #30394a;border-radius:9px;padding:10px 12px;outline:none}.renderbar .spacer{flex:1}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}.clip{border:1px solid var(--line);border-radius:13px;background:#111722;padding:13px}.clip b{display:block;font-size:12px;overflow-wrap:anywhere;margin-bottom:10px}.clip a{color:#c4b5fd;font-size:11px;font-weight:700;margin-right:12px}.error{color:#fda4af;font-size:12px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}.foot{margin-top:42px;border-top:1px solid #ffffff10;padding-top:18px;color:#6e788a;font-size:11px;display:flex;justify-content:space-between;gap:18px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.suggestions{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){main{padding:34px 14px}.top{padding:0 14px}.inputrow{flex-direction:column}.inputrow .btn{width:100%}.suggestions{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:16px}.foot{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><span class="logo">RS</span><span>RS-CLIP<small>MAKE YOUR MOMENTS COUNT</small></span></a>
+  <a class="social" href="https://www.instagram.com/rst.siu/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @rst.siu">
+    <svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+    @rst.siu
+  </a>
+</header>
+<main>
+  <section class="hero">
+    <div><div class="eyebrow">Your local creator workspace</div><h1>Find the moment.<br><span style="color:#b8a2ff">Make it a clip.</span></h1><p>Turn your own or authorized YouTube gaming videos into vertical clips. Load a video, find energetic moments, and export in a few clicks.</p></div>
+    <div class="version">RS-CLIP · EARLY ACCESS</div>
+  </section>
+  <section class="layout">
+    <div class="panel">
+      <div class="panel-head"><h2>Load a YouTube video</h2><span class="step">01 / SOURCE</span></div>
+      <div class="inputrow"><input id="url" class="url" type="url" placeholder="Paste YouTube video link…" autocomplete="off"><button id="load" class="btn">Load video <span aria-hidden="true">↗</span></button></div>
+      <div class="hint">Supports standard YouTube video links and youtu.be links. Video is processed on this computer.</div>
+      <div class="status"><span id="dot" class="dot"></span><span id="status">Waiting for a video</span></div>
+      <div class="progress"><div id="bar" class="bar"></div></div>
+      <div id="videoWrap" class="video-wrap"><video id="source" controls preload="metadata"></video><div class="video-meta"><span id="videoTitle">Loaded video</span><span id="duration">--:--</span></div></div>
+      <div id="error" class="error"></div>
+    </div>
+    <aside class="side">
+      <div class="panel"><div class="panel-head"><h2>How it works</h2><span class="step">QUICK GUIDE</span></div>
+        <div class="guide"><div class="num">1</div><div><b>Load your video</b><span>Paste a YouTube URL and wait for it to download.</span></div></div>
+        <div class="guide"><div class="num">2</div><div><b>Find high-energy moments</b><span>RS-Clip scans audio loudness and suggests timestamps.</span></div></div>
+        <div class="guide"><div class="num">3</div><div><b>Choose and export</b><span>Select moments and render vertical MP4 clips.</span></div></div>
+      </div>
+      <div class="panel"><div class="panel-head"><h2>Creator note</h2><span class="step">RS</span></div><p style="font-size:12px;color:var(--muted);margin:0">Audio peaks are only clues, not guaranteed highlights. Preview your selections before publishing and use content you have permission to clip.</p></div>
+    </aside>
+  </section>
+  <section style="margin-top:28px">
+    <div class="toolbar"><div><h2>Suggested moments</h2><p>Choose the moments you want to turn into clips.</p></div><div class="toolbar-actions"><button id="analyze" class="btn secondary" disabled>✦ Find moments</button></div></div>
+    <div id="suggestions" class="suggestions"><div class="empty">Load a video, then find moments to see suggestions here.</div></div>
+    <div class="renderbar"><label for="length">Clip length</label><select id="length"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option></select><span class="spacer"></span><button id="render" class="btn" disabled>Render selected clips</button></div>
+  </section>
+  <section style="margin-top:34px">
+    <div class="toolbar"><div><h2>Your exported clips</h2><p>Finished MP4 files are saved in the clips folder.</p></div><button id="folder" class="btn secondary">Open clips folder ↗</button></div>
+    <div id="clips" class="clips"><div class="empty">Your exported clips will appear here.</div></div>
+  </section>
+  <footer class="foot"><span>RS-CLIP · Runs locally on your computer</span><span>Made by RS · <a href="https://www.instagram.com/rst.siu/" target="_blank" rel="noopener">@rst.siu</a></span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let suggestions=[], selected=new Set(), busy=false;
+function fmt(s){s=Math.max(0,Math.floor(s||0));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function setBusy(v){busy=v;$('load').disabled=v;$('analyze').disabled=v||!$('source').src;$('render').disabled=v||selected.size===0}
+function showError(message){$('error').textContent=message||''}
+async function api(url,options={}){const r=await fetch(url,options);let data={};try{data=await r.json()}catch{}if(!r.ok)throw new Error(data.detail||'Request failed');return data}
+function renderSuggestions(){const root=$('suggestions');root.innerHTML='';if(!suggestions.length){root.innerHTML='<div class="empty">No suggestions yet. Click “Find moments” after loading a video.</div>';return}
+ suggestions.forEach((m,i)=>{const card=document.createElement('label');card.className='moment'+(selected.has(i)?' selected':'');card.innerHTML='<div><input type="checkbox" '+(selected.has(i)?'checked':'')+'> <span class="tag">HIGHLIGHT '+String(i+1).padStart(2,'0')+'</span></div><div class="time">'+fmt(m.start)+'</div><div class="desc">Audio energy score · '+m.score+' dB above baseline</div>';card.querySelector('input').addEventListener('change',e=>{if(e.target.checked)selected.add(i);else selected.delete(i);card.classList.toggle('selected',e.target.checked);$('render').disabled=busy||selected.size===0});root.appendChild(card)})}
+async function loadVideo(){showError('');const url=$('url').value.trim();if(!url){showError('Paste a YouTube video URL first.');return}try{await api('/api/load',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({url})});setBusy(true);poll()}catch(e){showError(e.message)}}
+async function poll(){try{const s=await api('/api/status');$('status').textContent=s.message;$('bar').style.width=(s.progress||0)+'%';$('dot').className='dot'+(s.busy?' live':'');if(s.error)showError(s.error);if(s.source_ready){$('videoWrap').style.display='block';if(!$('source').src)$('source').src='/api/source';$('videoTitle').textContent=s.title||'Loaded video';$('duration').textContent=fmt(s.duration);$('analyze').disabled=s.busy}
+ if(s.busy){setBusy(true);setTimeout(poll,1000)}else{setBusy(false);$('analyze').disabled=!s.source_ready;if(s.clips?.length)loadClips()}}catch(e){setTimeout(poll,1800)}}
+async function analyze(){showError('');try{setBusy(true);const data=await api('/api/analyze',{method:'POST'});suggestions=data.suggestions||[];selected.clear();renderSuggestions();}catch(e){showError(e.message)}finally{setBusy(false);$('analyze').disabled=!$('source').src}}
+async function renderClips(){if(!selected.size)return;showError('');const starts=[...selected].sort((a,b)=>a-b).map(i=>suggestions[i].start);try{await api('/api/render',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({starts,length:Number($('length').value)})});setBusy(true);poll()}catch(e){showError(e.message)}}
+async function loadClips(){try{const clips=await api('/api/clips');const root=$('clips');root.innerHTML='';if(!clips.length){root.innerHTML='<div class="empty">Your exported clips will appear here.</div>';return}clips.forEach(c=>{const el=document.createElement('div');el.className='clip';const title=document.createElement('b');title.textContent=c.name;const a=document.createElement('a');a.href=c.url;a.download='';a.textContent='Download MP4 ↓';const open=document.createElement('a');open.href=c.url;open.target='_blank';open.rel='noopener';open.textContent='Preview ↗';el.append(title,a,open);root.appendChild(el)})}catch{}}
+$('load').addEventListener('click',loadVideo);$('url').addEventListener('keydown',e=>{if(e.key==='Enter')loadVideo()});$('analyze').addEventListener('click',analyze);$('render').addEventListener('click',renderClips);$('folder').addEventListener('click',async()=>{try{await api('/api/open-folder',{method:'POST'})}catch(e){showError(e.message)}});
+loadClips();poll();
+</script>
+</body>
+</html>
