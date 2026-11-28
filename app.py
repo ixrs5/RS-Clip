@@ -58,6 +58,27 @@ def require_tools() -> None:
         if shutil.which(tool) is None:
             raise RuntimeError(f"{tool} was not found. Install FFmpeg and reopen RS-Clip.")
 
+def open_chrome(url: str) -> None:
+    """Prefer Google Chrome on Windows; use the system browser only as a fallback."""
+    if os.name == "nt":
+        candidates = [
+            Path(os.environ.get("PROGRAMFILES", "C:/Program Files")) / "Google/Chrome/Application/chrome.exe",
+            Path(os.environ.get("PROGRAMFILES(X86)", "C:/Program Files (x86)")) / "Google/Chrome/Application/chrome.exe",
+            Path(os.environ.get("LOCALAPPDATA", "")) / "Google/Chrome/Application/chrome.exe",
+        ]
+        for chrome in candidates:
+            if chrome.is_file():
+                subprocess.Popen([str(chrome), url], close_fds=True)
+                return
+        found = shutil.which("chrome") or shutil.which("chrome.exe")
+        if found:
+            subprocess.Popen([found, url], close_fds=True)
+            return
+    try:
+        webbrowser.get("chrome").open(url, new=2)
+    except webbrowser.Error:
+        webbrowser.open(url, new=2)
+
 
 def probe_duration(path: Path) -> float:
     result = command(["ffprobe", "-v", "error", "-show_entries", "format=duration",
@@ -298,7 +319,7 @@ app.mount("/", StaticFiles(directory=STATIC, html=True), name="static")
 if __name__ == "__main__":
     require_tools()
     url = f"http://{HOST}:{PORT}"
-    threading.Timer(1.1, lambda: webbrowser.open(url, new=2)).start()
+    threading.Timer(1.1, lambda: open_chrome(url)).start()
     print(f"RS-Clip is running at {url}")
     print("Keep this terminal window open while using the app.")
     import uvicorn
