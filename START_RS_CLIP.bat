@@ -21,12 +21,23 @@ if errorlevel 1 (
 
 where ffmpeg >nul 2>nul
 if errorlevel 1 (
-  echo [ERROR] FFmpeg was not found on PATH.
-  echo Open Command Prompt and run:
-  echo winget install --id Gyan.FFmpeg --exact
-  echo Then close and reopen this window.
-  pause
-  exit /b 1
+  where winget >nul 2>nul
+  if errorlevel 1 (
+    echo [ERROR] FFmpeg and winget were not found.
+    echo Install FFmpeg from https://ffmpeg.org/download.html
+    pause
+    exit /b 1
+  )
+  echo FFmpeg is missing. Installing it with Windows Package Manager...
+  winget install --id Gyan.FFmpeg --exact --accept-package-agreements --accept-source-agreements
+  echo.
+  echo If FFmpeg was installed just now, close this window and run START_RS_CLIP.bat again
+  echo so Windows can refresh PATH.
+  where ffmpeg >nul 2>nul
+  if errorlevel 1 (
+    pause
+    exit /b 1
+  )
 )
 
 if not exist ".venv\Scripts\python.exe" (
