@@ -17,14 +17,11 @@ RS-Clip is a local Windows-first desktop web app. It opens in Google Chrome, dow
 ## Windows quick start
 
 1. Install **Python 3.11 or 3.12** from https://www.python.org/downloads/ and enable **Add Python to PATH**.
-2. Install FFmpeg. Open Command Prompt and run:
-   ```bat
-   winget install --id Gyan.FFmpeg --exact
-   ```
-   Close and reopen the terminal after installation.
-3. Download this repository (Code → Download ZIP) and extract it.
-4. Double-click **START_RS_CLIP.bat**.
-5. Paste a YouTube URL and click **Load video**.
+2. Download this repository (Code → Download ZIP) and extract it.
+3. Double-click **START_RS_CLIP.bat**. It creates the Python environment, installs the Python packages, and attempts to install FFmpeg with Windows Package Manager if FFmpeg is missing. If FFmpeg was just installed, close the window and run the launcher again so Windows can refresh PATH.
+4. Paste a YouTube URL and click **Load video**.
+
+If the automatic FFmpeg installation is unavailable, install it manually with `winget install --id Gyan.FFmpeg --exact`, then restart the launcher.
 
 The first setup can take a few minutes. Keep the black terminal window open while RS-Clip is running. It starts a local server on your own computer and opens Chrome at http://127.0.0.1:8765.
 
